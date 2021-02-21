@@ -1,6 +1,15 @@
 # Java Client Guide
 
-Resql provides a minimal API for clients.
+Resql provides a minimal API for clients. A quick example: 
+
+```java
+try (Resql client = ResqlClient.create(new Config())) {
+    client.put("SELECT 'Hello World!'");
+    client.execute(true);
+} catch (Exception e) {
+    e.printStackTrace();
+}
+```
 
 ## Configuration and connecting to cluster
 
@@ -19,45 +28,32 @@ Config c = new Config().setClientName("test-client")
                        .setTimeoutMillis(10000)
                        .setUrls(Arrays.asList("tcp://127.0.0.1:7600",
                                               "tcp://127.0.0.1:7601"));
-Resql client = null;
-
-try {
-    client = ResqlClient.create(c);
-} catch (ResqlException e) {
-    System.out.println("Failed to connect to server : " + e);
-} finally {
-    try {
-        if (client != null) {
-            client.shutdown();
-        }
-    } catch (ResqlException e) {
-        System.out.println("Graceful shutdown failed : " + e);
-    }
+try (Resql client = ResqlClient.create(c)) {
+    client.put("SELECT 'Hello World!'");
+    client.execute(true);
+}  catch (Exception e) {
+    e.printStackTrace();
 }
 ```
 
 
-## Executing queries
+## Executing statements
 
-Client has one method to define operations : put(). You put your operations, you may call more than once, then call execute(). Basically, put() will batch your operations, execute() will send it to server and wait for response. 
+Client has one method to define operations : `put()`. This method will put your operations into a buffer, you may call it more than once, then call `execute()`. Basically, `put()` will batch your operations, `execute()` will send it to server and wait for response. 
 
 ```java
 
-Resql client = null;
-
-try {
-    client = ResqlClient.create(new Config()); // connect to cluster
+try (Resql client = ResqlClient.create(new Config())) {
     client.put("CREATE TABLE test1 (key TEXT, value TEXT);");
+
+    // 'true' for readonly operations only, e.g : SELECT.
     client.execute(false);
 
-} catch (ResqlException e) {
-    try {
-        if (client != null) {
-            client.shutdown();
-        }
-    } catch (ResqlException e) {
-        System.out.println("Graceful shutdown failed : " + e);
-    }
+    // Cleanup
+    client.put("DROP TABLE test1;");
+    client.execute(false);
+} catch (Exception e) {
+    e.printStackTrace();
 }
 
 ```
@@ -68,33 +64,60 @@ If your operation is readonly, e.g SELECT, set this parameter to true. This is a
 
 ```java
 
-Resql client = null;
-
-try {
-    client = ResqlClient.create(new Config()); // connect to cluster
+try (Resql client = ResqlClient.create(new Config())) {
     client.put("CREATE TABLE test1 (key TEXT, value TEXT);");
     client.execute(false);
 
-    // Option 1, with parameter names
+    // Option 1, with parameter name
     client.put("INSERT INTO test VALUES(:name,:lastname);");
     client.bind(":name", "jane");
     client.bind(":lastname", "doe");
     client.execute(false);
 
-    // Option 2, with parameter index
+    // Option 2, with index
     client.put("INSERT INTO test VALUES(?, ?)");
     client.bind(0, "jack");
     client.bind(1, "does");
     client.execute(false);
 
-} catch (ResqlException e) {
-    try {
-        if (client != null) {
-            client.shutdown();
-        }
-    } catch (ResqlException e) {
-        System.out.println("Graceful shutdown failed : " + e);
-    }
+    // Cleanup
+    client.put("DROP TABLE test1;");
+    client.execute(false);
+} catch (Exception e) {
+    e.printStackTrace();
 }
 ```
 
+## Executing Queries
+
+```java
+try (Resql client = ResqlClient.create(new Config())) {
+    client.put("CREATE TABLE test (name TEXT, lastname TEXT);");
+
+    // 'true' for readonly operations only, e.g : SELECT.
+    client.execute(false);
+
+    // You can execute multiple operations in one round-trip
+    client.put("INSERT INTO test VALUES('jane', 'doe');");
+    client.put("INSERT INTO test VALUES('jack', 'doe');");
+    client.put("INSERT INTO test VALUES('joe', 'doe');");
+
+    client.execute(false);
+
+    client.put("SELECT * FROM test;");
+
+    // This is a readonly operation, we can pass 'true'
+    ResultSet rs = client.execute(true);
+
+    for (Row row : rs) {
+        System.out.println(" name : " + row.get("name") +
+                          " last_name : " + row.get("lastname"));
+    }
+
+    // Cleanup
+    client.put("DROP TABLE test;");
+    client.execute(false);
+} catch (Exception e) {
+    e.printStackTrace();
+}
+```
