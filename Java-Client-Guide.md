@@ -127,5 +127,36 @@ try (Resql client = ResqlClient.create(new Config())) {
 If you're going to execute a statement many times, prepare the statement and use it for better performance. Prepared statements are hold on servers. They can be deleted by calling `delete()` method of the client or they will be freed automatically when client close the connection gracefully.
 
 ```java
+try (Resql client = ResqlClient.create(new Config())) {
+    client.put("CREATE TABLE test (name TEXT, lastname TEXT);");
+    client.execute(false);
+    PreparedStatement statement;
+
+    //Option-1, with parameter index
+    statement = client.prepare("INSERT INTO test VALUES(?,?)");
+    client.put(statement);
+    client.bind(0, "jane");
+    client.bind(1, "doe");
+    client.execute(false);
+
+    // Clean-up when done.
+    client.delete(statement);
+
+    //Option-2, with parameter name
+    statement = client.prepare("INSERT INTO test VALUES(:name,:lastname)");
+    client.put(statement);
+    client.bind(":name", "jane");
+    client.bind(":lastname", "doe");
+    client.execute(false);
+
+    // Clean-up when done.
+    client.delete(statement);
+
+    // Cleanup
+    client.put("DROP TABLE test;");
+    client.execute(false);
+} catch (Exception e) {
+    e.printStackTrace();
+}
 
 ```
