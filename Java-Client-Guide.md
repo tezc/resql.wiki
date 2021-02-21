@@ -18,8 +18,8 @@ Configuration has 6 parameters :
   **client name  :** Unique client name, if not provided an UUID will be assigned.  
   **cluster name :** Cluster name must match with configured cluster name on servers. This is just a simple security check to prevent clients connecting to wrong cluster.  
 **timeoutMillis:** Timeout for any operation of the client. This timeout applies to connection/reconnection time and query execution time.  
-**urls:** Server urls. It is okay to give just one URL. Client will get other nodes' urls when it's connected to one node.
-**outgoingAddr:** To set outgoing address of the client
+**urls:** Server urls. It is okay to give just one URL. Client will get other nodes' urls when it's connected to one node.  
+**outgoingAddr:** To set outgoing address of the client  
 **outgoingPort:** To set outgoing port of the client
 
 
