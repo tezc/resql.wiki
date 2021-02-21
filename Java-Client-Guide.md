@@ -165,6 +165,7 @@ try (Resql client = ResqlClient.create(new Config())) {
 If you `put()` multiple operations and call `execute()`, these operations will be processed atomically. Either all succeed or fail. You can even combine INSERT's with SELECT's.
 
 ```java
+
 try (Resql client = ResqlClient.create(new Config())) {
     client.put(
             "CREATE TABLE test (key TEXT PRIMARY KEY, value INTEGER)")
@@ -173,7 +174,7 @@ try (Resql client = ResqlClient.create(new Config())) {
 
     // Demo for getAndIncrement atomically.
     client.put("SELECT * FROM test WHERE key = 'mykey';");
-    client.put("UPDATE test SET value = value + 1 WHERE key = 'mykey';
+    client.put("UPDATE test SET value = value + 1 WHERE key = 'mykey'");
     client.put("SELECT * FROM test WHERE key = 'mykey';");
 
     // Pass false as we have an UPDATE in batch.
