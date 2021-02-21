@@ -160,3 +160,48 @@ try (Resql client = ResqlClient.create(new Config())) {
 }
 
 ```
+
+## Executing multiple operations in one round trip atomically
+If you `put()` multiple operations and call `execute()`, these operations will be processed atomically. Either all succeed or fail. You can even combine INSERT's with SELECT's.
+
+```java
+try (Resql client = ResqlClient.create(new Config())) {
+    client.put(
+            "CREATE TABLE test (key TEXT PRIMARY KEY, value INTEGER)")
+    client.put("INSERT INTO test VALUES('mykey', 0);");
+    client.execute(false);
+
+    // Demo for getAndIncrement atomically.
+    client.put("SELECT * FROM test WHERE key = 'mykey';");
+    client.put("UPDATE test SET value = value + 1 WHERE key = 'mykey';
+    client.put("SELECT * FROM test WHERE key = 'mykey';");
+
+    // Pass false as we have an UPDATE in batch.
+    ResultSet rs = client.execute(false);
+
+    // rs has three result sets, each corresponds to operations 
+    // that we added into the batch.
+
+    // First operation was SELECT
+    for (Row row : rs) {
+        System.out.println("Value was : " + row.get("value"));
+    }
+
+    // Advance to next result set which is for INSERT.
+    rs.nextResultSet();
+    System.out.println("Changes : " + rs.linesChanged());
+
+    // Advance to the next result set which is for SELECT again.
+    rs.nextResultSet();
+    for (Row row : rs) {
+        System.out.println("Value is now : " + row.get("value"));
+    }
+
+    // Cleanup
+    client.put("DROP TABLE test;");
+    client.execute(false);
+} catch (Exception e) {
+    e.printStackTrace();
+}
+
+``` 
