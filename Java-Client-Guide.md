@@ -121,3 +121,11 @@ try (Resql client = ResqlClient.create(new Config())) {
     e.printStackTrace();
 }
 ```
+
+## Prepared statements
+
+If you're going to execute a statement many times, prepare the statement and use it for better performance. Prepared statements are hold on servers. They can be deleted by calling `delete()` method of the client or they will be freed automatically when client close the connection gracefully.
+
+```java
+
+```
