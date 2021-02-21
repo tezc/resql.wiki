@@ -1,8 +1,8 @@
-## Java Client Guide
+# Java Client Guide
 
 Resql provides a minimal API for clients.
 
-**Configuration and connecting to cluster**
+## Configuration and connecting to cluster
 
 Configuration has 4 parameters :  
 
@@ -13,26 +13,26 @@ Configuration has 4 parameters :
 
 
 ```java
-        Resql client = null;
+Resql client = null;
 
-        try {
-            client = ResqlClient.create(c);
-        } catch (ResqlException e) {
-            System.out.println("Failed to connect to server : " + e);
-        }
+try {
+    client = ResqlClient.create(c);
+} catch (ResqlException e) {
+    System.out.println("Failed to connect to server : " + e);
+}
 
-        try {
-            // Disconnect client
-            if (client != null) {
-                client.shutdown();
-            }
-        } catch (ResqlException e) {
-            System.out.println("Graceful shutdown failed : " + e);
-        }
+try {
+    // Disconnect client
+    if (client != null) {
+        client.shutdown();
+    }
+} catch (ResqlException e) {
+    System.out.println("Graceful shutdown failed : " + e);
+}
 ```
 
 
-**Executing queries**
+## Executing queries
 
 Client has one method to define operations : put(). You put your operations, you may call more than once, then call execute(). Basically, put() will batch your operations, execute() will send it to server and wait for response. 
 
