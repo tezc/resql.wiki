@@ -13,7 +13,14 @@ Configuration has 4 parameters :
 
 
 ```java
+
+Config c = new Config().setClientName("test-client")
+                       .setClusterName("cluster")
+                       .setTimeoutMillis(10000)
+                       .setUrls(Arrays.asList("tcp://127.0.0.1:7600",
+                                              "tcp://127.0.0.1:7601"));
 Resql client = null;
+
 try {
     client = ResqlClient.create(c);
 } catch (ResqlException e) {
@@ -36,18 +43,21 @@ Client has one method to define operations : put(). You put your operations, you
 
 ```java
 
-Config c = new Config().setClientName("test-client")
-                       .setClusterName("cluster")
-                       .setTimeoutMillis(10000)
-                       .setUrls(Arrays.asList("tcp://127.0.0.1:7600",
-                                              "tcp://127.0.0.1:7601"));
+Resql client = null;
+
 try {
-    Resql client = ResqlClient.create(c); // connect to cluster
+    client = ResqlClient.create(new Config()); // connect to cluster
     client.put("CREATE TABLE test1 (key TEXT, value TEXT);");
     client.execute(false);
-    client.shutdown();                    // disconnect
+
 } catch (ResqlException e) {
-    System.out.println("Failed to connect ! " + e);
+    try {
+        if (client != null) {
+            client.shutdown();
+        }
+    } catch (ResqlException e) {
+        System.out.println("Graceful shutdown failed : " + e);
+    }
 }
 
 ```
@@ -57,22 +67,34 @@ If your operation is readonly, e.g SELECT, set this parameter to true. This is a
 ## Binding parameters
 
 ```java
+
+Resql client = null;
+
 try {
-    Resql client = ResqlClient.create(c); // connect to cluster
+    client = ResqlClient.create(new Config()); // connect to cluster
     client.put("CREATE TABLE test1 (key TEXT, value TEXT);");
     client.execute(false);
-    // Option 1
+
+    // Option 1, with parameter names
     client.put("INSERT INTO test VALUES(:name,:lastname);");
     client.bind(":name", "jane");
     client.bind(":lastname", "doe");
-    // Option 2
+    client.execute(false);
+
+    // Option 2, with parameter index
     client.put("INSERT INTO test VALUES(?, ?)");
     client.bind(0, "jack");
     client.bind(1, "does");
-    client.execute(false); // Two rows are added.
-    client.shutdown();                    // disconnect
+    client.execute(false);
+
 } catch (ResqlException e) {
-    System.out.println("Failed to connect ! " + e);
+    try {
+        if (client != null) {
+            client.shutdown();
+        }
+    } catch (ResqlException e) {
+        System.out.println("Graceful shutdown failed : " + e);
+    }
 }
 ```
 
