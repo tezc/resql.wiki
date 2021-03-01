@@ -15,12 +15,12 @@ try (Resql client = ResqlClient.create(new Config())) {
 
 Configuration has 6 parameters :  
 
-  **client name  :** Unique client name, if not provided an UUID will be assigned.  
-  **cluster name :** Cluster name must match with configured cluster name on servers. This is just a simple security check to prevent clients connecting to wrong cluster.  
-**timeoutMillis:** Timeout for any operation of the client. This timeout applies to connection/reconnection time and query execution time.  
-**urls:** Server urls. It is okay to give just one URL. Client will get other nodes' urls when it's connected to one node.  
-**outgoingAddr:** To set outgoing address of the client  
-**outgoingPort:** To set outgoing port of the client
+ `client name`  : Unique client name, if not provided a random string will be assigned.  
+  `cluster name` : Cluster name must match with configured cluster name on servers. This is just a simple security check to prevent clients from connecting to the wrong cluster.  
+`timeoutMillis`: Timeout for any operation of the client. This timeout applies to connection/reconnection time and query execution time.  
+`urls`: Server urls. It is okay to give just one URL. Client will get other nodes' urls when it's connected to one node.  
+`outgoingAddr`: Set outgoing address of the client, null for automatic address selection.  
+`outgoingPort`: Set outgoing port of the client, null for automatic port selection.
 
 
 ```java
@@ -41,7 +41,7 @@ try (Resql client = ResqlClient.create(c)) {
 
 ## Executing statements
 
-Client has one method to define operations : `put()`. This method will put your operations into a buffer, you may call it more than once, then call `execute()`. Basically, `put()` will batch your operations, `execute()` will send it to server and wait for response. 
+Client has one method to define operations: `put()`. This method will put your operations into a buffer, you may call it more than once, then call `execute()`. Basically, `put()` will batch your operations, `execute()` will send it to the server and wait for a response. 
 
 ```java
 
@@ -59,8 +59,8 @@ try (Resql client = ResqlClient.create(new Config())) {
 }
 
 ```
-As you can see, execute has a boolean parameter : `execute(boolean readonly)`  
-If your operation is readonly, e.g SELECT, set this parameter to true. This is an optimization. Readonly operations don't change the state of the database, so no need to write these operations to WAL file. If you set readonly to true even your operation is not, server will reject your operation and you'll catch that error while developing your application.
+As you can see, execute has a boolean parameter: `execute(boolean readonly)`  
+If your operation is read-only, e.g SELECT, set this parameter to true. This is an optimization. Readonly operations don't change the state of the database, so no need to write these operations to WAL file. If you set read-only to true even your operation is not, the server will reject your operation and you'll catch that error while developing your application.
 
 ## Binding parameters
 
@@ -126,7 +126,7 @@ try (Resql client = ResqlClient.create(new Config())) {
 
 ## Prepared statements
 
-If you're going to execute a statement many times, prepare the statement and use it for better performance. Prepared statements are hold on servers. They can be deleted by calling `delete()` method of the client or they will be freed automatically when client close the connection gracefully.
+If you're going to execute a statement many times, prepare the statement and use it for better performance. Prepared statements are kept on servers. They can be deleted by calling `delete()` method of the client or they will be freed automatically when the client closes the connection gracefully.
 
 ```java
 try (Resql client = ResqlClient.create(new Config())) {
@@ -179,7 +179,7 @@ try (Resql client = ResqlClient.create(new Config())) {
     client.put("UPDATE test SET value = value + 1 WHERE key = 'mykey'");
     client.put("SELECT * FROM test WHERE key = 'mykey';");
 
-    // Pass false as we have an UPDATE in batch.
+    // Parameter is false as we have an UPDATE in batch.
     ResultSet rs = client.execute(false);
 
     // rs has three result sets, each corresponds to operations 
@@ -190,7 +190,7 @@ try (Resql client = ResqlClient.create(new Config())) {
         System.out.println("Value was : " + row.get("value"));
     }
 
-    // Advance to next result set which is for INSERT.
+    // Advance to the next result set which is for INSERT.
     rs.nextResultSet();
     System.out.println("Changes : " + rs.linesChanged());
 
