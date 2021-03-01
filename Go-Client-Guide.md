@@ -63,7 +63,7 @@ if err != nil {
 	os.Exit(-1)
 }
 
-s.PutStatement("CREATE TABLE test1 (key TEXT, value TEXT);")
+s.PutStatement("CREATE TABLE test (key TEXT, value TEXT);")
 _, err = s.Execute(false)
 if err != nil {
 	fmt.Println(err)
@@ -71,7 +71,7 @@ if err != nil {
 }
 
 // Cleanup
-s.PutStatement("DROP TABLE test1;")
+s.PutStatement("DROP TABLE test;")
 _, err = s.Execute(false)
 if err != nil {
 	fmt.Println(err)
@@ -97,7 +97,7 @@ if err != nil {
 	os.Exit(-1)
 }
 
-s.PutStatement("CREATE TABLE test1 (key TEXT, value TEXT);")
+s.PutStatement("CREATE TABLE test (key TEXT, value TEXT);")
 _, err = s.Execute(false)
 if err != nil {
 	fmt.Println(err)
@@ -127,7 +127,7 @@ if err != nil {
 }
 
 // Cleanup
-s.PutStatement("DROP TABLE test1;")
+s.PutStatement("DROP TABLE test;")
 _, _ = s.Execute(false)
 
 err = s.Shutdown()
@@ -146,17 +146,17 @@ if err != nil {
 	os.Exit(-1)
 }
 
-s.PutStatement("DROP TABLE IF EXISTS test1;")
-s.PutStatement("CREATE TABLE test1 (key TEXT, value TEXT);")
+s.PutStatement("DROP TABLE IF EXISTS test;")
+s.PutStatement("CREATE TABLE test (key TEXT, value TEXT);")
 _, err = s.Execute(false)
 if err != nil {
 	fmt.Println(err)
 	os.Exit(-1)
 }
 
-s.PutStatement("INSERT INTO test1 VALUES('jane','doe');")
-s.PutStatement("INSERT INTO test1 VALUES('jack','doe');")
-s.PutStatement("INSERT INTO test1 VALUES('joe','doe');")
+s.PutStatement("INSERT INTO test VALUES('jane','doe');")
+s.PutStatement("INSERT INTO test VALUES('jack','doe');")
+s.PutStatement("INSERT INTO test VALUES('joe','doe');")
 
 _, err = s.Execute(false)
 if err != nil {
@@ -164,7 +164,7 @@ if err != nil {
 	os.Exit(-1)
 }
 
-s.PutStatement("SELECT * FROM test1")
+s.PutStatement("SELECT * FROM test")
 rs, err := s.Execute(true)
 if err != nil {
 	fmt.Println(err)
@@ -184,7 +184,7 @@ for r := rs.Row(); r != nil; r = rs.Row() {
 }
 
 // Cleanup
-s.PutStatement("DROP TABLE test1;")
+s.PutStatement("DROP TABLE test;")
 _, _ = s.Execute(false)
 
 err = s.Shutdown()
@@ -204,8 +204,8 @@ if err != nil {
 	os.Exit(-1)
 }
 
-s.PutStatement("DROP TABLE IF EXISTS test1;")
-s.PutStatement("CREATE TABLE test1 (key TEXT, value TEXT);")
+s.PutStatement("DROP TABLE IF EXISTS test;")
+s.PutStatement("CREATE TABLE test (key TEXT, value TEXT);")
 _, err = s.Execute(false)
 if err != nil {
 	fmt.Println(err)
@@ -213,7 +213,7 @@ if err != nil {
 }
 
 // Option-1, using indexes
-p, err := s.Prepare("INSERT INTO test1 VALUES(?,?)");
+p, err := s.Prepare("INSERT INTO test VALUES(?,?)");
 if err != nil {
 	fmt.Println(err)
 	os.Exit(-1)
@@ -237,7 +237,7 @@ if err != nil {
 }
 
 // Option-2, using parameter names
-p, err = s.Prepare("INSERT INTO test1 VALUES(:name,:lastname)");
+p, err = s.Prepare("INSERT INTO test VALUES(:name,:lastname)");
 if err != nil {
 	fmt.Println(err)
 	os.Exit(-1)
@@ -261,7 +261,7 @@ if err != nil {
 }
 
 // Cleanup
-s.PutStatement("DROP TABLE test1;")
+s.PutStatement("DROP TABLE test;")
 _, _ = s.Execute(false)
 
 err = s.Shutdown()
