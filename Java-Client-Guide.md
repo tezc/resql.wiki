@@ -52,13 +52,13 @@ Client has one method to define operations: `put()`. This method will put your o
 ```java
 
 try (Resql client = ResqlClient.create(new Config())) {
-    client.put("CREATE TABLE test1 (key TEXT, value TEXT);");
+    client.put("CREATE TABLE test (key TEXT, value TEXT);");
 
     // 'true' for readonly operations only, e.g : SELECT.
     client.execute(false);
 
     // Cleanup
-    client.put("DROP TABLE test1;");
+    client.put("DROP TABLE test;");
     client.execute(false);
 } catch (Exception e) {
     e.printStackTrace();
@@ -73,7 +73,7 @@ If your operation is read-only, e.g SELECT, set this parameter to true. This is 
 ```java
 
 try (Resql client = ResqlClient.create(new Config())) {
-    client.put("CREATE TABLE test1 (key TEXT, value TEXT);");
+    client.put("CREATE TABLE test (key TEXT, value TEXT);");
     client.execute(false);
 
     // Option 1, with parameter name
@@ -89,7 +89,7 @@ try (Resql client = ResqlClient.create(new Config())) {
     client.execute(false);
 
     // Cleanup
-    client.put("DROP TABLE test1;");
+    client.put("DROP TABLE test;");
     client.execute(false);
 } catch (Exception e) {
     e.printStackTrace();
