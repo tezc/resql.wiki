@@ -196,3 +196,150 @@ if err != nil {
 
 ## Prepared Statements
 If you're going to execute a statement many times, prepare the statement and use it for better performance. Prepared statements are kept on servers. They can be deleted by calling `Delete()` method of the client or they will be freed automatically when the client closes the connection gracefully.
+
+```go
+s, err := Create(&Config{})
+if err != nil {
+	fmt.Println(err)
+	os.Exit(-1)
+}
+
+s.PutStatement("DROP TABLE IF EXISTS test1;")
+s.PutStatement("CREATE TABLE test1 (key TEXT, value TEXT);")
+_, err = s.Execute(false)
+if err != nil {
+	fmt.Println(err)
+	os.Exit(-1)
+}
+
+// Option-1, using indexes
+p, err := s.Prepare("INSERT INTO test1 VALUES(?,?)");
+if err != nil {
+	fmt.Println(err)
+	os.Exit(-1)
+}
+
+s.PutPrepared(p)
+s.BindIndex(0, "jane")
+s.BindIndex(1, "doe")
+
+_, err = s.Execute(false)
+if err != nil {
+	fmt.Println(err)
+	os.Exit(-1)
+}
+
+// Clean-up if you're not going to use prepared statement again.
+err = s.Delete(p)
+if err != nil {
+	fmt.Println(err)
+	os.Exit(-1)
+}
+
+// Option-2, using parameter names
+p, err = s.Prepare("INSERT INTO test1 VALUES(:name,:lastname)");
+if err != nil {
+	fmt.Println(err)
+	os.Exit(-1)
+}
+
+s.PutPrepared(p)
+s.BindParam(":name", "jane")
+s.BindParam(":lastname", "doe")
+
+_, err = s.Execute(false)
+if err != nil {
+	fmt.Println(err)
+	os.Exit(1)
+}
+
+// Clean-up if you're not going to use prepared statement again.
+err = s.Delete(p)
+if err != nil {
+	fmt.Println(err)
+	os.Exit(-1)
+}
+
+// Cleanup
+s.PutStatement("DROP TABLE test1;")
+_, _ = s.Execute(false)
+
+err = s.Shutdown()
+if err != nil {
+	fmt.Println(err)
+	os.Exit(-1)
+}
+```
+## Executing multiple operations in one round trip atomically
+
+If you `Put()` multiple operations and call `Execute()`, these operations will be processed atomically. Either all succeed or fail. You can even combine INSERT's with SELECT's.
+
+```go
+s, err := Create(&Config{})
+if err != nil {
+	fmt.Println(err)
+	os.Exit(1)
+}
+
+s.PutStatement("DROP TABLE IF EXISTS test;")
+s.PutStatement("CREATE TABLE test (key TEXT, value TEXT);")
+s.PutStatement("INSERT INTO test VALUES('mykey', 1000);")
+_, err = s.Execute(false)
+if err != nil {
+	fmt.Println(err)
+	os.Exit(1)
+}
+
+// Demo for getAndIncrement atomically.
+s.PutStatement("SELECT * FROM test WHERE key = 'mykey';");
+s.PutStatement("UPDATE test SET value = value + 1 WHERE key = 'mykey'");
+s.PutStatement("SELECT * FROM test WHERE key = 'mykey';");
+
+rs, err := s.Execute(false)
+if err != nil {
+	fmt.Println(err)
+	os.Exit(1)
+}
+
+// rs has three result sets, each corresponds to operations
+// that we added into the batch.
+
+// First operation was SELECT
+for r := rs.Row(); r != nil; r = rs.Row() {
+	val, err := r.GetColumn("value")
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(1)
+	}
+
+	fmt.Println("Value was :", val)
+}
+
+
+// Advance to the next result set which is for UPDATE.
+rs.NextResultSet()
+fmt.Println("Changes :", rs.LinesChanged())
+
+// Advance to the next result set which is for SELECT again.
+rs.NextResultSet()
+
+for r := rs.Row(); r != nil; r = rs.Row() {
+	val, err := r.GetColumn("value")
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(1)
+	}
+
+	fmt.Println("Value is :", val)
+}
+
+// Cleanup
+s.PutStatement("DROP TABLE test;")
+_, _ = s.Execute(false)
+
+err = s.Shutdown()
+if err != nil {
+	fmt.Println(err)
+	os.Exit(1)
+}
+```
