@@ -136,3 +136,63 @@ if err != nil {
 	os.Exit(-1)
 }
 ```
+
+## Executing Queries
+
+```go
+s, err := Create(&Config{})
+if err != nil {
+	fmt.Println(err)
+	os.Exit(-1)
+}
+
+s.PutStatement("DROP TABLE IF EXISTS test1;")
+s.PutStatement("CREATE TABLE test1 (key TEXT, value TEXT);")
+_, err = s.Execute(false)
+if err != nil {
+	fmt.Println(err)
+	os.Exit(-1)
+}
+
+s.PutStatement("INSERT INTO test1 VALUES('jane','doe');")
+s.PutStatement("INSERT INTO test1 VALUES('jack','doe');")
+s.PutStatement("INSERT INTO test1 VALUES('joe','doe');")
+
+_, err = s.Execute(false)
+if err != nil {
+	fmt.Println(err)
+	os.Exit(-1)
+}
+
+s.PutStatement("SELECT * FROM test1")
+rs, err := s.Execute(true)
+if err != nil {
+	fmt.Println(err)
+	os.Exit(-1)
+}
+
+for r := rs.Row(); r != nil; r = rs.Row() {
+	var name, lastname NullString
+
+	err = r.Read(&name, &lastname)
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
+
+	fmt.Println(name.String, lastname.String)
+}
+
+// Cleanup
+s.PutStatement("DROP TABLE test1;")
+_, _ = s.Execute(false)
+
+err = s.Shutdown()
+if err != nil {
+	fmt.Println(err)
+	os.Exit(-1)
+}
+```
+
+## Prepared Statements
+If you're going to execute a statement many times, prepare the statement and use it for better performance. Prepared statements are kept on servers. They can be deleted by calling `Delete()` method of the client or they will be freed automatically when the client closes the connection gracefully.
