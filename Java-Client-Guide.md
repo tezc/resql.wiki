@@ -1,6 +1,6 @@
 # Java Client Guide
 
-Resql provides a minimal API for clients. A quick example: 
+Resql provides minimal API for clients. A quick example: 
 
 ```java
 try (Resql client = ResqlClient.create(new Config())) {
