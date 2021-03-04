@@ -13,7 +13,7 @@ row = resql_row(rs);
 
 printf("%s \n", row[0].text);
     
-resql_destroy(client);
+resql_shutdown(client);
 ```
 
 ## Configuration 
@@ -49,9 +49,9 @@ resql_exec(client, true, &rs);
 row = resql_row(rs);
 printf("%s \n", row[0].text);
 
-rc = resql_destroy(client);
+rc = resql_shutdown(client);
 if (rc != RESQL_OK) {
-    printf("Failed to destory client \n");
+    printf("Failed to shutdown client \n");
     exit(1);
 }
 ```
@@ -85,7 +85,7 @@ if (rc != RESQL_OK) {
     exit(1);
 }
 
-resql_destroy(client);
+resql_shutdown(client);
 ```
 
 As you can see, `resql_exec()` has a boolean parameter.
@@ -138,7 +138,7 @@ if (rc != RESQL_OK) {
     exit(1);
 }
 
-resql_destroy(client);
+resql_shutdown(client);
 ```
 
 ## Executing Queries
@@ -190,7 +190,7 @@ if (rc != RESQL_OK) {
     exit(1);
 }
 
-resql_destroy(client);
+resql_shutdown(client);
 ```
 
 ## Prepared Statements
@@ -268,7 +268,7 @@ if (rc != RESQL_OK) {
     exit(1);
 }
 
-resql_destroy(client);
+resql_shutdown(client);
 ```
 
 ## Executing multiple operations in one round trip atomically
@@ -328,5 +328,5 @@ if (rc != RESQL_OK) {
     exit(1);
 }
 
-resql_destroy(r);
+resql_shutdown(r);
 ```
