@@ -17,6 +17,15 @@ try (Resql client = ResqlClient.create(new Config())) {
 }
 ```
 
+## Maven
+```xml
+<dependency>
+    <groupId>com.github.tezc</groupId>
+    <artifactId>resql</artifactId>
+    <version>0.0.1</version>
+</dependency>
+```
+
 ## Configuration
 
 Configuration has 6 parameters :  
