@@ -1,7 +1,7 @@
 ## Client files
 
 Client library distribution is source-based, copy resql.h and resql.c to your project.  
-C++ projects can also use these. 
+C++ projects can use C client.
   
 [Click here for the files](https://github.com/tezc/resql/tree/master/c)
 
