@@ -1,15 +1,22 @@
 Resql provides minimal API for clients. A quick example:
 
 ```go
-s, _ := resql.Create(&resql.Config{})
-s.PutStatement("SELECT 'Hello World!';")
-rs, _ := s.Execute(true)
+import (
+	"fmt"
+	"github.com/tezc/resql/clients/go"
+)
 
-var col resql.NullString
-rs.Row().Read(&col)
-fmt.Println(col.String)
+func main() {
+	s, _ := resql.Create(&resql.Config{})
+	s.PutStatement("SELECT 'Hello World!';")
+	rs, _ := s.Execute(true)
 
-s.Shutdown()
+	var col resql.NullString
+	rs.Row().Read(&col)
+	fmt.Println(col.String)
+
+	s.Shutdown()
+}
 ```
 
 ## Configuration
@@ -22,33 +29,41 @@ s.Shutdown()
 `OutgoingPort`: Set outgoing port of the client, null for automatic port selection.  
 
 ```go
-s, err = Create(&Config{
-	ClusterName: "cluster",
-	ClientName: "goclient",
-	TimeoutMillis: 5000,
-	Urls: []string{"tcp://127.0.0.1:7600"},
-})
+import (
+	"fmt"
+	"github.com/tezc/resql/clients/go"
+	"os"
+)
 
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
-}
+func main() {
+	s, err := resql.Create(&resql.Config{
+		ClusterName: "cluster",
+		ClientName: "goclient",
+		TimeoutMillis: 5000,
+		Urls: []string{"tcp://127.0.0.1:7600"},
+	})
 
-s.PutStatement("SELECT 'Hello World!';")
-_, err = s.Execute(false)
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
-}
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
 
-var column NullString
-rs.Row().Read(&column)
-fmt.Println(col.String)
+	s.PutStatement("SELECT 'Hello World!';")
+	rs, err := s.Execute(false)
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
 
-err = s.Shutdown()
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
+	var col resql.NullString
+	rs.Row().Read(&col)
+	fmt.Println(col.String)
+
+	err = s.Shutdown()
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
 }
 ```
 
@@ -57,31 +72,39 @@ if err != nil {
 Client has one method to define operations: `put()`. This method will put your operations into a buffer, you may call it more than once, then call `execute()`. Basically, `put()` will batch your operations, `execute()` will send it to the server and wait for a response. 
 
 ```go
-s, err := Create(&Config{})
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
-}
+import (
+	"fmt"
+	"github.com/tezc/resql/clients/go"
+	"os"
+)
 
-s.PutStatement("CREATE TABLE test (key TEXT, value TEXT);")
-_, err = s.Execute(false)
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
-}
+func main() {
+	s, err := resql.Create(&resql.Config{})
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
 
-// Cleanup
-s.PutStatement("DROP TABLE test;")
-_, err = s.Execute(false)
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
-}
+	s.PutStatement("CREATE TABLE test (key TEXT, value TEXT);")
+	_, err = s.Execute(false)
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
 
-err = s.Shutdown()
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
+	// Cleanup
+	s.PutStatement("DROP TABLE test;")
+	_, err = s.Execute(false)
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
+
+	err = s.Shutdown()
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
 }
 ```
 
@@ -91,106 +114,122 @@ If your operation is read-only, e.g SELECT, set this parameter to true. This is 
 ## Binding parameters
 
 ```go
-s, err := Create(&Config{})
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
-}
+import (
+	"fmt"
+	"github.com/tezc/resql/clients/go"
+	"os"
+)
 
-s.PutStatement("CREATE TABLE test (key TEXT, value TEXT);")
-_, err = s.Execute(false)
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
-}
+func main() {
+	s, err := resql.Create(&resql.Config{})
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
 
-// Option - 1, with parameter name
-s.PutStatement("INSERT INTO test VALUES(:name,:lastname);")
-s.BindParam(":name", "jane")
-s.BindParam(":lastname", "doe")
+	s.PutStatement("CREATE TABLE test (key TEXT, value TEXT);")
+	_, err = s.Execute(false)
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
 
-_, err = s.Execute(false)
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
-}
+	// Option - 1, with parameter name
+	s.PutStatement("INSERT INTO test VALUES(:name,:lastname);")
+	s.BindParam(":name", "jane")
+	s.BindParam(":lastname", "doe")
 
-// Option - 2, with index
-s.PutStatement("INSERT INTO test VALUES(?,?);")
-s.BindIndex(0, "jane")
-s.BindIndex(1, "doe")
+	_, err = s.Execute(false)
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
 
-_, err = s.Execute(false)
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
-}
+	// Option - 2, with index
+	s.PutStatement("INSERT INTO test VALUES(?,?);")
+	s.BindIndex(0, "jane")
+	s.BindIndex(1, "doe")
 
-// Cleanup
-s.PutStatement("DROP TABLE test;")
-_, _ = s.Execute(false)
+	_, err = s.Execute(false)
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
 
-err = s.Shutdown()
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
+	// Cleanup
+	s.PutStatement("DROP TABLE test;")
+	_, _ = s.Execute(false)
+
+	err = s.Shutdown()
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
 }
 ```
 
 ## Executing Queries
 
 ```go
-s, err := Create(&Config{})
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
-}
+import (
+	"fmt"
+	"github.com/tezc/resql/clients/go"
+	"os"
+)
 
-s.PutStatement("DROP TABLE IF EXISTS test;")
-s.PutStatement("CREATE TABLE test (key TEXT, value TEXT);")
-_, err = s.Execute(false)
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
-}
-
-s.PutStatement("INSERT INTO test VALUES('jane','doe');")
-s.PutStatement("INSERT INTO test VALUES('jack','doe');")
-s.PutStatement("INSERT INTO test VALUES('joe','doe');")
-
-_, err = s.Execute(false)
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
-}
-
-s.PutStatement("SELECT * FROM test")
-rs, err := s.Execute(true)
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
-}
-
-for r := rs.Row(); r != nil; r = rs.Row() {
-	var name, lastname NullString
-
-	err = r.Read(&name, &lastname)
+func main() {
+	s, err := resql.Create(&resql.Config{})
 	if err != nil {
 		fmt.Println(err)
 		os.Exit(-1)
 	}
 
-	fmt.Println(name.String, lastname.String)
-}
+	s.PutStatement("DROP TABLE IF EXISTS test;")
+	s.PutStatement("CREATE TABLE test (key TEXT, value TEXT);")
+	_, err = s.Execute(false)
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
 
-// Cleanup
-s.PutStatement("DROP TABLE test;")
-_, _ = s.Execute(false)
+	s.PutStatement("INSERT INTO test VALUES('jane','doe');")
+	s.PutStatement("INSERT INTO test VALUES('jack','doe');")
+	s.PutStatement("INSERT INTO test VALUES('joe','doe');")
 
-err = s.Shutdown()
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
+	_, err = s.Execute(false)
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
+
+	s.PutStatement("SELECT * FROM test")
+	rs, err := s.Execute(true)
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
+
+	for r := rs.Row(); r != nil; r = rs.Row() {
+		var name, lastname resql.NullString
+
+		err = r.Read(&name, &lastname)
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(-1)
+		}
+
+		fmt.Println(name.String, lastname.String)
+	}
+
+	// Cleanup
+	s.PutStatement("DROP TABLE test;")
+	_, _ = s.Execute(false)
+
+	err = s.Shutdown()
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
 }
 ```
 
@@ -198,76 +237,84 @@ if err != nil {
 If you're going to execute a statement many times, prepare the statement and use it for better performance. Prepared statements are kept on servers. They can be deleted by calling `Delete()` method of the client or they will be freed automatically when the client closes the connection gracefully.
 
 ```go
-s, err := Create(&Config{})
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
-}
+import (
+	"fmt"
+	"github.com/tezc/resql/clients/go"
+	"os"
+)
 
-s.PutStatement("DROP TABLE IF EXISTS test;")
-s.PutStatement("CREATE TABLE test (key TEXT, value TEXT);")
-_, err = s.Execute(false)
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
-}
+func main() {
+	s, err := resql.Create(&resql.Config{})
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
 
-// Option-1, using indexes
-p, err := s.Prepare("INSERT INTO test VALUES(?,?)");
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
-}
+	s.PutStatement("DROP TABLE IF EXISTS test;")
+	s.PutStatement("CREATE TABLE test (key TEXT, value TEXT);")
+	_, err = s.Execute(false)
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
 
-s.PutPrepared(p)
-s.BindIndex(0, "jane")
-s.BindIndex(1, "doe")
+	// Option-1, using indexes
+	p, err := s.Prepare("INSERT INTO test VALUES(?,?)");
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
 
-_, err = s.Execute(false)
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
-}
+	s.PutPrepared(p)
+	s.BindIndex(0, "jane")
+	s.BindIndex(1, "doe")
 
-// Clean-up if you're not going to use prepared statement again.
-err = s.Delete(p)
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
-}
+	_, err = s.Execute(false)
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
 
-// Option-2, using parameter names
-p, err = s.Prepare("INSERT INTO test VALUES(:name,:lastname)");
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
-}
+	// Clean-up if you're not going to use prepared statement again.
+	err = s.Delete(p)
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
 
-s.PutPrepared(p)
-s.BindParam(":name", "jane")
-s.BindParam(":lastname", "doe")
+	// Option-2, using parameter names
+	p, err = s.Prepare("INSERT INTO test VALUES(:name,:lastname)");
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
 
-_, err = s.Execute(false)
-if err != nil {
-	fmt.Println(err)
-	os.Exit(1)
-}
+	s.PutPrepared(p)
+	s.BindParam(":name", "jane")
+	s.BindParam(":lastname", "doe")
 
-// Clean-up if you're not going to use prepared statement again.
-err = s.Delete(p)
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
-}
+	_, err = s.Execute(false)
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(1)
+	}
 
-// Cleanup
-s.PutStatement("DROP TABLE test;")
-_, _ = s.Execute(false)
+	// Clean-up if you're not going to use prepared statement again.
+	err = s.Delete(p)
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
 
-err = s.Shutdown()
-if err != nil {
-	fmt.Println(err)
-	os.Exit(-1)
+	// Cleanup
+	s.PutStatement("DROP TABLE test;")
+	_, _ = s.Execute(false)
+
+	err = s.Shutdown()
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(-1)
+	}
 }
 ```
 ## Executing multiple operations in one round trip atomically
@@ -275,71 +322,79 @@ if err != nil {
 If you `Put()` multiple operations and call `Execute()`, these operations will be processed atomically. Either all succeed or fail. You can even combine INSERT's with SELECT's.
 
 ```go
-s, err := Create(&Config{})
-if err != nil {
-	fmt.Println(err)
-	os.Exit(1)
-}
+import (
+	"fmt"
+	"github.com/tezc/resql/clients/go"
+	"os"
+)
 
-s.PutStatement("DROP TABLE IF EXISTS test;")
-s.PutStatement("CREATE TABLE test (key TEXT, value TEXT);")
-s.PutStatement("INSERT INTO test VALUES('mykey', 1000);")
-_, err = s.Execute(false)
-if err != nil {
-	fmt.Println(err)
-	os.Exit(1)
-}
-
-// Demo for getAndIncrement atomically.
-s.PutStatement("SELECT * FROM test WHERE key = 'mykey';");
-s.PutStatement("UPDATE test SET value = value + 1 WHERE key = 'mykey'");
-s.PutStatement("SELECT * FROM test WHERE key = 'mykey';");
-
-rs, err := s.Execute(false)
-if err != nil {
-	fmt.Println(err)
-	os.Exit(1)
-}
-
-// rs has three result sets, each corresponds to operations
-// that we added into the batch.
-
-// First operation was SELECT
-for r := rs.Row(); r != nil; r = rs.Row() {
-	val, err := r.GetColumn("value")
+func main() {
+	s, err := resql.Create(&resql.Config{})
 	if err != nil {
 		fmt.Println(err)
 		os.Exit(1)
 	}
 
-	fmt.Println("Value was :", val)
-}
-
-
-// Advance to the next result set which is for UPDATE.
-rs.NextResultSet()
-fmt.Println("Changes :", rs.LinesChanged())
-
-// Advance to the next result set which is for SELECT again.
-rs.NextResultSet()
-
-for r := rs.Row(); r != nil; r = rs.Row() {
-	val, err := r.GetColumn("value")
+	s.PutStatement("DROP TABLE IF EXISTS test;")
+	s.PutStatement("CREATE TABLE test (key TEXT, value TEXT);")
+	s.PutStatement("INSERT INTO test VALUES('mykey', 1000);")
+	_, err = s.Execute(false)
 	if err != nil {
 		fmt.Println(err)
 		os.Exit(1)
 	}
 
-	fmt.Println("Value is :", val)
-}
+	// Demo for getAndIncrement atomically.
+	s.PutStatement("SELECT * FROM test WHERE key = 'mykey';");
+	s.PutStatement("UPDATE test SET value = value + 1 WHERE key = 'mykey'");
+	s.PutStatement("SELECT * FROM test WHERE key = 'mykey';");
 
-// Cleanup
-s.PutStatement("DROP TABLE test;")
-_, _ = s.Execute(false)
+	rs, err := s.Execute(false)
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(1)
+	}
 
-err = s.Shutdown()
-if err != nil {
-	fmt.Println(err)
-	os.Exit(1)
+	// rs has three result sets, each corresponds to operations
+	// that we added into the batch.
+
+	// First operation was SELECT
+	for r := rs.Row(); r != nil; r = rs.Row() {
+		val, err := r.GetColumn("value")
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		fmt.Println("Value was :", val)
+	}
+
+
+	// Advance to the next result set which is for UPDATE.
+	rs.NextResultSet()
+	fmt.Println("Changes :", rs.LinesChanged())
+
+	// Advance to the next result set which is for SELECT again.
+	rs.NextResultSet()
+
+	for r := rs.Row(); r != nil; r = rs.Row() {
+		val, err := r.GetColumn("value")
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		fmt.Println("Value is :", val)
+	}
+
+	// Cleanup
+	s.PutStatement("DROP TABLE test;")
+	_, _ = s.Execute(false)
+
+	err = s.Shutdown()
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(1)
+	}
 }
 ```
