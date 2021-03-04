@@ -3,7 +3,7 @@ Resql provides minimal API for clients. A quick example:
 ```go
 import (
 	"fmt"
-	"github.com/tezc/resql/clients/go"
+	"github.com/tezc/resql/go"
 )
 
 func main() {
@@ -31,7 +31,7 @@ func main() {
 ```go
 import (
 	"fmt"
-	"github.com/tezc/resql/clients/go"
+	"github.com/tezc/resql/go"
 	"os"
 )
 
@@ -74,7 +74,7 @@ Client has one method to define operations: `put()`. This method will put your o
 ```go
 import (
 	"fmt"
-	"github.com/tezc/resql/clients/go"
+	"github.com/tezc/resql/go"
 	"os"
 )
 
@@ -116,7 +116,7 @@ If your operation is read-only, e.g SELECT, set this parameter to true. This is 
 ```go
 import (
 	"fmt"
-	"github.com/tezc/resql/clients/go"
+	"github.com/tezc/resql/go"
 	"os"
 )
 
@@ -173,7 +173,7 @@ func main() {
 ```go
 import (
 	"fmt"
-	"github.com/tezc/resql/clients/go"
+	"github.com/tezc/resql/go"
 	"os"
 )
 
@@ -239,7 +239,7 @@ If you're going to execute a statement many times, prepare the statement and use
 ```go
 import (
 	"fmt"
-	"github.com/tezc/resql/clients/go"
+	"github.com/tezc/resql/go"
 	"os"
 )
 
@@ -324,7 +324,7 @@ If you `Put()` multiple operations and call `Execute()`, these operations will b
 ```go
 import (
 	"fmt"
-	"github.com/tezc/resql/clients/go"
+	"github.com/tezc/resql/go"
 	"os"
 )
 
