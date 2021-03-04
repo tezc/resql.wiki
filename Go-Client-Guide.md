@@ -1,11 +1,11 @@
 Resql provides minimal API for clients. A quick example:
 
 ```go
-s, _ := Create(&Config{})
+s, _ := resql.Create(&resql.Config{})
 s.PutStatement("SELECT 'Hello World!';")
-rs, err := s.Execute(true)
+rs, _ := s.Execute(true)
 
-var col NullString
+var col resql.NullString
 rs.Row().Read(&col)
 fmt.Println(col.String)
 
