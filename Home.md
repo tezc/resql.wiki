@@ -1,5 +1,5 @@
 --
-## Supported environments : 
+## Supported environments
 ```
 Operating systems : linux, macOS, freeBSD
 Architectures     : x86, x86_64, s390x, ppcle64, armv7, armv8
