@@ -1,5 +1,8 @@
 - [Starting Resql](https://github.com/tezc/resql/wiki/Starting-Resql)
+  - [Build from source](https://github.com/tezc/resql/wiki/Build-From-Source)
+  - [Docker](https://github.com/tezc/resql/wiki/Docker) 
+  - [Using as systemd service](https://github.com/tezc/resql/wiki/Using-as-systemd-service)
 - Clients
-  - [Java Client](https://github.com/tezc/resql/wiki/Java-Client)
-  - [Go Client](https://github.com/tezc/resql/wiki/Go-Client)
-  - [C Client](https://github.com/tezc/resql/wiki/C-Client)
+  - [Java client](https://github.com/tezc/resql/wiki/Java-Client)
+  - [Go client](https://github.com/tezc/resql/wiki/Go-Client)
+  - [C client](https://github.com/tezc/resql/wiki/C-Client)
