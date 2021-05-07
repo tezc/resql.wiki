@@ -1,3 +1,4 @@
+- [Starting Resql](https://github.com/tezc/resql/wiki/Starting-Resql)
 - Clients
   - [Java Client](https://github.com/tezc/resql/wiki/Java-Client)
   - [Go Client](https://github.com/tezc/resql/wiki/Go-Client)
