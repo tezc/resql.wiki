@@ -1,4 +1,4 @@
-- [Starting Resql](https://github.com/tezc/resql/wiki/Starting-Resql)
+- Get Started
   - [Build from source](https://github.com/tezc/resql/wiki/Build-From-Source)
   - [Docker](https://github.com/tezc/resql/wiki/Docker) 
   - [Using as systemd service](https://github.com/tezc/resql/wiki/Using-as-systemd-service)
