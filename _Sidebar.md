@@ -1,3 +1,4 @@
 - Clients
   - [Java Client](https://github.com/tezc/resql/wiki/Java-Client)
   - [Go Client](https://github.com/tezc/resql/wiki/Go-Client)
+  - [C Client](https://github.com/tezc/resql/wiki/C-Client)
