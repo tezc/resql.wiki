@@ -1,22 +1,3 @@
---
-## Supported environments
-```
-Operating systems : linux, macOS, freeBSD
-Architectures     : x86, x86_64, s390x, ppcle64, armv7, armv8
-```
-
-## Building from source
-
-- Requirements : CMake, GCC or clang
-
-   ```
-   git clone https://github.com/tezc/resql.git
-   cd resql
-   ./build.sh
-   ```
-- Build takes ~1 minute. After the build is complete, you can find the executable under the `./bin` directory :
-- To start server: `./resql`  
-- In another tab, you can start `./resql-cli` to connect to the server via command-line interface
 
 ## Get Started
   - [Build from source](https://github.com/tezc/resql/wiki/Build-From-Source)
