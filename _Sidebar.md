@@ -1,4 +1,5 @@
 - **Get Started**
+
   - [Build from source](https://github.com/tezc/resql/wiki/Build-From-Source)
   - [Using as a docker container](https://github.com/tezc/resql/wiki/Using-as-a-docker-container) 
   - [Using as a systemd service](https://github.com/tezc/resql/wiki/Using-as-a-systemd-service)
