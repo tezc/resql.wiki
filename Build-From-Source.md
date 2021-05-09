@@ -1,7 +1,12 @@
 ## Building from source
 
-- Requirements : CMake, GCC or clang
-
+- Environment and requirements
+   ```
+   Requirements      : CMake, GCC or clang
+   Operating systems : linux, macOS, freeBSD
+   Architectures     : x86, x86_64, s390x, ppcle64, armv7, armv8
+   ```
+- Build
    ```
    git clone https://github.com/tezc/resql.git
    cd resql
