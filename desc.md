@@ -30,7 +30,7 @@ Resql provides the maximum consistency level a database system can provide:
 * Can bu used as a cluster with replication and failover mechanisms
 * Simple and easy to be used with minimum configuration, minimum API
 * C, Java and Go clients are available
-* JSON, RTree and Geopoly SQLite extensions are included
+* JSON, Full-Text Search(FST5), RTree and Geopoly SQLite extensions are included
 * Each operation is atomic
 * Operations can be batched together, even read and write operations can be combined together. e.g. SELECT and INSERT in a single batch
 * A batch operation is executed in a single implicit transaction; either all succeed or fail
