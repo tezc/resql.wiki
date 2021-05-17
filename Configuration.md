@@ -45,7 +45,7 @@ Resql provides a configuration function, resql() which can be executed either fr
 ## Setup cluster
 
 If you want to start a cluster, you can copy resql/bin folder to two separate directories. e.g to /tmp/node0 /tmp/node1.
-After that, you can edit the configuration for each node and then start nodes. To make your nodes discover each other, you can set "cluster - nodes" config : 
+After that, you can edit the configuration for each node and start nodes. To make your nodes discover each other, you can set "cluster - nodes" config : 
 
 ```
 [cluster]
@@ -65,7 +65,7 @@ nodes = tcp://node0@127.0.0.1:7600 tcp://node1@127.0.0.1:7601
 3 - Add another node, node2:  
    - Start node2
    ```
-       ./resql --node-name=node2 --node-directory=/tmp/node2  --node-bind-url=tcp://node2@127.0.0.1:7602 --node-advertise-url=tcp://node2@127.0.0.1:7602 --cluster-nodes=tcp://node0@127.0.0.1:7600 tcp://node1@127.0.0.1:7601
+   ./resql --node-name=node2 --node-directory=/tmp/node2  --node-bind-url=tcp://node2@127.0.0.1:7602 --node-advertise-url=tcp://node2@127.0.0.1:7602 --cluster-nodes=tcp://node0@127.0.0.1:7600 tcp://node1@127.0.0.1:7601
    ```
 
    - Tell other nodes that node2 can join : 
