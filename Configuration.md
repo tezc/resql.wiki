@@ -2,7 +2,7 @@
 For configuration take a look at the self-documented config file:  
 https://github.com/tezc/resql/blob/master/bin/resql.ini  
 
-Any configuration in the resql.ini can be given via the command line. Command-line arguments have higher precedence. If an option exists in the file and also given via command line, command line value will be used.
+Any configuration in the resql.ini can be given via the command line. Command-line arguments have higher precedence. If an option exists in the file and also given via the command line, the command line value will be used.
 ```
 e.g 
 -----
@@ -36,3 +36,9 @@ Resql provides a configuration function, resql() which can be executed either fr
   ```
   SELECT resql('shutdown', '*');
   ```
+- Set max database size, e.g ~500 mb :   
+  ```
+  SELECT resql('max-size', 500000000);
+  ```   
+  max-size option accepts bytes. When database size reaches this value, write operations will fail until you delete some data and make database size less than max-size bytes.
+ 
