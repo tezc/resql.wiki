@@ -2,8 +2,8 @@
 
 Resql comes with a benchmark tool : resql_benchmark. It'll be built under bin/ directory when you build the project.
 
-```
-ra@ra-G3-3590:~/Desktop/resql/bin$ ./resql-benchmark -h
+```bash
+tezc@sx-a2:~/Desktop/resql/bin$ ./resql-benchmark -h
 
  resql-benchmark version : 0.1.2-latest 
 
@@ -55,8 +55,8 @@ Disk : fsync latency ~100 microseconds.
 
 ## Testcase-1 (10 clients)
 
-```
-ra@ra-G3-3590:~/Desktop/resql/bin$ ./resql-benchmark -u=tcp://127.0.0.1:7600 -o=100000
+```bash
+tezc@sx-a2:~/Desktop/resql/bin$ ./resql-benchmark -u=tcp://127.0.0.1:7600 -o=100000
 
 -----------------------------------------------------
 
@@ -101,8 +101,8 @@ Throughput  :  55718.675 operations per second.
 ```
 ### Testcase-2 (100 clients)
 
-```
-ra@ra-G3-3590:~/Desktop/resql/bin$ ./resql-benchmark -u=tcp://127.0.0.1:7600 -o=100000 -c=100
+```bash
+tezc@sx-a2:~/Desktop/resql/bin$ ./resql-benchmark -u=tcp://127.0.0.1:7600 -o=100000 -c=100
 
 -----------------------------------------------------
 
@@ -147,8 +147,8 @@ Throughput  :  108960.885 operations per second.
 
 ## Testcase-3 (10 clients, 10 batch)
 
-```
-ra@ra-G3-3590:~/Desktop/resql/bin$ ./resql-benchmark -u=tcp://127.0.0.1:7600 -o=1000000 -b=10
+```bash
+tezc@sx-a2:~/Desktop/resql/bin$ ./resql-benchmark -u=tcp://127.0.0.1:7600 -o=1000000 -b=10
 
 -----------------------------------------------------
 
@@ -193,8 +193,8 @@ Throughput  :  463212.407 operations per second.
 
 ### Testcase-4 (100 clients, 100 batch)
 
-```
-ra@ra-G3-3590:~/Desktop/resql/bin$ ./resql-benchmark -u=tcp://127.0.0.1:7600 -o=1000000 -b=100 -c=100
+```bash
+tezc@sx-a2:~/Desktop/resql/bin$ ./resql-benchmark -u=tcp://127.0.0.1:7600 -o=1000000 -b=100 -c=100
 
 -----------------------------------------------------
 
@@ -238,8 +238,8 @@ Throughput  :  2057058.165 operations per second.
 ```
 
 ### Testcase-5 (fsync=off, 10 clients)
-```
-ra@ra-G3-3590:~/Desktop/resql/bin$ ./resql-benchmark -u=tcp://127.0.0.1:7600 -o=100000 -c=10
+```bash
+tezc@sx-a2:~/Desktop/resql/bin$ ./resql-benchmark -u=tcp://127.0.0.1:7600 -o=100000 -c=10
 
 -----------------------------------------------------
 
