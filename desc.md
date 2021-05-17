@@ -3,23 +3,23 @@
 
 ![Status](https://img.shields.io/badge/status-beta-blue)
 
-## What is Resql?
+### What is Resql?
 
 Resql is a SQL database server that uses SQLite as its SQL engine and it provides replication and automatic failover capabilities.
 
-## Why ?
+### Why ?
 
-It's mostly about performance and consistency. Resql tries to be as fast as possible without giving up on consistency.
+It's mostly about performance and consistency. Resql tries to be as fast as possible without giving up on consistency :
 
-#### Performance
-A quick benchmark in wiki : [Benchmark](https://github.com/tezc/resql/wiki/Benchmark)
+- #### Performance
+  A quick benchmark in wiki : [Benchmark](https://github.com/tezc/resql/wiki/Benchmark)
 
-#### Consistency
-Resql provides the maximum consistency level a database system can provide:
+- #### Consistency
+  Resql provides the maximum consistency level a database system can provide:
 
-- Implements RAFT consensus algorithm
-- Provides exactly-once execution
-- Provides strict serializable consistency
+  - Implements RAFT consensus algorithm
+  - Provides exactly-once execution
+  - Provides strict serializable consistency
 
 ### Features
 * Can be used as a single node persistent database or in a cluster with replication and failover.
