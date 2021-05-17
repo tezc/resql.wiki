@@ -6,6 +6,7 @@
 ## Administration
   - [Configuration](https://github.com/tezc/resql/wiki/Configuration)
   - [Monitoring](https://github.com/tezc/resql/wiki/Monitoring)
+  - [Backup](https://github.com/tezc/resql/wiki/Backup)
 ## Clients
   - [Java client](https://github.com/tezc/resql/wiki/Java-Client)
   - [Go client](https://github.com/tezc/resql/wiki/Go-Client)
