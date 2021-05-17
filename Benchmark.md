@@ -53,6 +53,11 @@ RAM  : 32 Gb
 OS   : Linux
 Disk : fsync latency ~100 microseconds.
 
+## Notes
+**Batch**: You can combine multiple operations into a single batch and then send it to the server with a single round-trip time.  
+**Latency**: Latency numbers are end-to-end latencies. A Client sends an operation, receives its response, then calculates the latency of that operation.  
+**Configuration**: The server is running with the default configuration. There is only one configuration that may affect benchmark results: fsync. It's tested in test case 5.  
+
 ## Testcase-1 (10 clients)
 
 ```bash
