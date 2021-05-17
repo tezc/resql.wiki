@@ -23,25 +23,25 @@ It's mostly about performance and consistency. Resql tries to be as fast as poss
 
 ### Features
 * Can be used as a single node persistent database or in a cluster with replication and failover.
-* Light on resources: ~1 MB executable size, can start with a few MB of RAM. Currently, uses 2 threads only. So, at most, it'll occupy 2 cores on your machine.
+* Light on resources: ~1 MB executable size, can start with a few MB of RAM. Currently, it uses 2 threads only, it'll occupy 2 cores on your machine at most.
 * C, Java and Go clients are available.
 * JSON, Full-Text Search, RTree and Geopoly SQLite extensions are included.
-* Each operation is atomic. Operations can be batched together and sent to server in one round-trip.
+* Each operation is atomic. Operations can be batched together and sent to the server in one round-trip.
 * Read and write operations can be combined together. e.g. SELECT and INSERT in a single batch.
 * A batch operation is executed in a single implicit transaction; either all succeed or fail
 
 ### Cons
-* Explicit transactions are not supported. e.g. No BEGIN, COMMIT or ROLLBACK. Instead of explit transaction, you can batch your operations and send them in one go. 
+* Explicit transactions are not supported. e.g. No BEGIN, COMMIT or ROLLBACK. Instead of explicit transactions, you can batch your operations and send them in one go. 
 * Not suitable for long-running analytical queries. e.g. Queries that last tens of seconds.
 
 ### Internals
-* Implementing RAFT, SQLite statements are replicated among cluster nodes to keep identical copy of the data on each node. This enables Resql to provide automatic failover capability.
-* Reading operations from the network and executing them one by one. This provides order and atomic execution of operations.
-* Ensuring that retried operations executed exactly-once even in the following scenario:
+* Resql implements RAFT. SQLite statements are replicated among cluster nodes to keep an identical copy of the data on each node. This enables Resql to provide automatic failover capability.
+* Resql reads operations from the network and execute them one by one. This provides order and atomic execution of operations.
+* Ensuring that retried operations executed exactly once even in the following scenario:
   - Client sends a write operation e.g. `UPDATE my_table SET counter=counter+1 WHERE key='my_key';`
-  - Disconnects from server before receiving the acknowledge due to a network issue
-  - Retries the same operation after reconnecting to the server
-  - Resql server guarantees that retried operation is executed once and counter is incremented by one
+  - Disconnects from the server before receiving the acknowledge due to a network issue.
+  - Client retries the same operation after reconnecting to the server.
+  - Resql server guarantees that retried operation is executed once and `counter` is incremented by one.
 
 
 
