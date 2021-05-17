@@ -245,7 +245,6 @@ Throughput  :  2057058.165 operations per second.
 ### Testcase-5 (fsync=off, 10 clients)
 ```bash
 tezc@sx-a2:~/Desktop/resql/bin$ ./resql-benchmark -u=tcp://127.0.0.1:7600 -o=100000 -c=10
-
 -----------------------------------------------------
 
 Cluster name       : cluster 
@@ -275,15 +274,16 @@ Step-2 : Executing statements ....
 latency (milliseconds): 
 
 p0.00  : 0.009 ms
-p0.50  : 0.061 ms
-p0.90  : 0.107 ms
-p0.95  : 0.120 ms
-p0.99  : 0.141 ms
-p0.999 : 0.345 ms
+p0.50  : 0.059 ms
+p0.90  : 0.101 ms
+p0.95  : 0.114 ms
+p0.99  : 0.135 ms
+p0.999 : 0.173 ms
 
 
-Total time  :  0.694 seconds.
-Avg latency :  0.067 milliseconds.
-Throughput  :  144072.408 operations per second.
+Total time  :  0.666 seconds.
+Avg latency :  0.064 milliseconds.
+Throughput  :  150128.069 operations per second.
+
 
 ```
