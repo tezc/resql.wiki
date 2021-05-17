@@ -56,16 +56,16 @@ nodes = tcp://node0@127.0.0.1:7600 tcp://node1@127.0.0.1:7601
 ## Setup cluster from command-line
 1 - Start node0:
    ```
-    ./resql --node-name=node0 --node-directory=/tmp/node0  --node-bind-url=tcp://node0@127.0.0.1:7600 --node-advertise-url=tcp://node0@127.0.0.1:7600 --cluster-nodes=tcp://node0@127.0.0.1:7600 tcp://node1@127.0.0.1:7601
+    ./resql --node-name=node0 --node-directory=/tmp/node0  --node-bind-url=tcp://node0@127.0.0.1:7600 --node-advertise-url=tcp://node0@127.0.0.1:7600 --cluster-nodes="tcp://node0@127.0.0.1:7600 tcp://node1@127.0.0.1:7601"
    ``` 
 2 - Start node1:
    ```
-    ./resql --node-name=node1 --node-directory=/tmp/node1  --node-bind-url=tcp://node1@127.0.0.1:7601 --node-advertise-url=tcp://node1@127.0.0.1:7601 --cluster-nodes=tcp://node0@127.0.0.1:7600 tcp://node1@127.0.0.1:7601
+    ./resql --node-name=node1 --node-directory=/tmp/node1  --node-bind-url=tcp://node1@127.0.0.1:7601 --node-advertise-url=tcp://node1@127.0.0.1:7601 --cluster-nodes="tcp://node0@127.0.0.1:7600 tcp://node1@127.0.0.1:7601"
    ``` 
 3 - Add another node, node2:  
    - Start node2
    ```
-   ./resql --node-name=node2 --node-directory=/tmp/node2  --node-bind-url=tcp://node2@127.0.0.1:7602 --node-advertise-url=tcp://node2@127.0.0.1:7602 --cluster-nodes=tcp://node0@127.0.0.1:7600 tcp://node1@127.0.0.1:7601
+   ./resql --node-name=node2 --node-directory=/tmp/node2  --node-bind-url=tcp://node2@127.0.0.1:7602 --node-advertise-url=tcp://node2@127.0.0.1:7602 --cluster-nodes="tcp://node0@127.0.0.1:7600 tcp://node1@127.0.0.1:7601"
    ```
 
    - Tell other nodes that node2 can join : 
@@ -75,5 +75,5 @@ nodes = tcp://node0@127.0.0.1:7600 tcp://node1@127.0.0.1:7601
    ```
 4 - Remove a node:
    ```
-   ./resql-cli -c="SELECT resql('remove-node','node2');
+   ./resql-cli -c="SELECT resql('remove-node','node2');"
    ```
