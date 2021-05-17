@@ -1,6 +1,3 @@
-# performance
-
-
 ![Status](https://img.shields.io/badge/status-beta-blue)
 
 ### What is Resql?
