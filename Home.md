@@ -1,8 +1,8 @@
 
 ## Get Started
-  - [Run locally](https://github.com/tezc/resql/wiki/Build-From-Source)
-  - [Run in Docker](https://github.com/tezc/resql/wiki/Using-as-a-docker-container) 
-  - [Run as a systemd service](https://github.com/tezc/resql/wiki/Using-as-a-systemd-service)
+  - [Run locally](https://github.com/tezc/resql/wiki/Run-locally)
+  - [Run in Docker](https://github.com/tezc/resql/wiki/Run-in-Docker) 
+  - [Run as a systemd service](https://github.com/tezc/resql/wiki/Run-as-a-systemd-service)
 ## Administration
   - [Configuration](https://github.com/tezc/resql/wiki/Configuration)
   - [Monitoring](https://github.com/tezc/resql/wiki/Monitoring)
