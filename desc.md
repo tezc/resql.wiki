@@ -1,4 +1,5 @@
 ![Status](https://img.shields.io/badge/status-beta-blue)
+[![License: BSD](https://img.shields.io/badge/License-BSD-blue.svg)](https://opensource.org/licenses/BSD-3-Clause)
 
 ### What is Resql?
 
