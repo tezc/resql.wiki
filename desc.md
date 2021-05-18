@@ -35,7 +35,7 @@ CMake, GCC or Clang.
 These can be installed via package manager of your OS.  
 ```
 Ubuntu : apt install gcc cmake  
-MacOS  : brew install clang cmake
+MacOS  : brew install cmake
 ```
 #### Compile
 ```
