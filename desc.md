@@ -10,20 +10,15 @@ Resql is a SQL database server that uses SQLite as its SQL engine and it provide
 It's mostly about performance and consistency. Resql tries to be as fast as possible without giving up on consistency :
 
 - **Performance** : A quick benchmark in wiki : [Benchmark](https://github.com/tezc/resql/wiki/Benchmark)
-- **Consistency** : Resql provides the maximum consistency level a database system can provide:
-
-  - Implements RAFT consensus algorithm
-  - Provides exactly-once execution
-  - Provides strict serializable consistency
+- **Consistency** : Resql implements RAFT consensus algorithm and provides exactly-once execution of operations. If you're not familiar with distributed systems, basically Resql executes client operations one by one. If configured multiple nodes, it replicates your operations to each node. Once you get an answer from the server for an operation, you can be sure your operation is persisted. If the client retries an operation on a server crash/network issue etc, it's guaranteed that the operation will be executed exactly once. 
 
 ### Features
 * Can be used as a single node persistent database or in a cluster with replication and failover.
 * Light on resources: ~1 MB executable size, can start with a few MB of RAM. Currently, it uses 2 threads only, it'll occupy 2 cores on your machine at most.
 * C, Java and Go clients are available.
 * JSON, Full-Text Search, RTree and Geopoly SQLite extensions are included.
-* Each operation is atomic. Operations can be batched together and sent to the server in one round-trip.
+* Each operation is atomic. Operations can be batched together and sent to the server in one round-trip and executed atomically.
 * Read and write operations can be combined together. e.g. SELECT and INSERT in a single batch.
-* A batch operation is executed in a single implicit transaction; either all succeed or fail
 
 ### Cons
 * Explicit transactions are not supported. e.g. No BEGIN, COMMIT or ROLLBACK. Instead of explicit transactions, you can batch your operations and send them in one go. A batch is executed atomically.
