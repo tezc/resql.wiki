@@ -70,6 +70,19 @@ Start command-line interface (CLI) to connect to the server
   - [Go client](https://github.com/tezc/resql/wiki/Go-Client)
   - [C client](https://github.com/tezc/resql/wiki/C-Client)
 
+
+## Project Layout 
+```
+bin/     : output dir, ./build.sh will generate server executable and cli here.  
+cresql/  : c client
+goresql/ : go client
+jresql/  : java client
+lib/     : dependencies
+src/     : server source code  
+test/    : server tests
+util/    : cli, docker, benchmark tool
+```
+
 ## Acknowledgements
 
 This project contains code from other open source projects :
