@@ -56,7 +56,7 @@ Disk : fsync latency ~100 microseconds.
 ## Notes
 **Batch**: You can combine multiple operations into a single batch and then send it to the server with a single round-trip time.  
 **Latency**: Latency numbers are end-to-end latencies. A Client sends an operation, receives its response, then calculates the latency of that operation.  
-**Configuration**: The server is running with the default configuration. There is only one configuration that may affect benchmark results: fsync. It's tested in test case 5.  
+**Configuration**: The server is running with the default configuration. There is only one configuration that may affect benchmark results: fsync. It's tested in test cases 5 and 6.  
 
 ## Testcase-1 (10 clients)
 
@@ -286,4 +286,48 @@ Avg latency :  0.064 milliseconds.
 Throughput  :  150128.069 operations per second.
 
 
+```
+
+## Testcase-6 (fsync=off, clients=10, batch=20)
+```
+ra@ra-G3-3590:~/Desktop/resql/bin$ ./resql-benchmark -u=tcp://127.0.0.1:7600 -o=1000000 -c=10 -b=20
+
+-----------------------------------------------------
+
+Cluster name       : cluster 
+Client count       : 10 
+Initial table size : 10000 
+Url                : tcp://127.0.0.1:7600 
+Operations         : 1000000 
+Batch              : 20 
+Test               : readheavy (%80 SELECT, %20 INSERT) 
+CREATE SQL         : CREATE TABLE bench_resql (id INTEGER PRIMARY KEY, col1 TEXT, col2 TEXT, col3 TEXT); 
+SELECT SQL         : SELECT * FROM bench_resql WHERE id = ?; 
+INSERT SQL         : INSERT INTO bench_resql VALUES (?, ?, ?, ?); 
+
+
+Step-1 : Loading table .... 
+100.00% [||||||||||||||||||||||||||||||||||||||||||||||||||]
+
+Step-2 : Executing statements .... 
+100.00% [||||||||||||||||||||||||||||||||||||||||||||||||||]
+
++-------+------------------+--------------+
+| name  | fsync_average_ms | fsync_max_ms |
++-------+------------------+--------------+
+| node0 | 0.000000         | 0.000000     |
++-------+------------------+--------------+
+
+latency (milliseconds): 
+
+p0.00  : 0.015 ms
+p0.50  : 0.144 ms
+p0.90  : 0.245 ms
+p0.95  : 0.281 ms
+p0.99  : 0.329 ms
+p0.999 : 0.407 ms
+
+Total time  :  0.811 seconds.
+Avg latency :  0.155 milliseconds.
+Throughput  :  1232713.988 operations per second.
 ```
