@@ -3,14 +3,14 @@
 
 ### What is Resql?
 
-Resql is a SQL database server that uses SQLite as its SQL engine and it provides replication and automatic failover capabilities.
+Resql is a SQL database server that uses SQLite as its SQL engine and it provides replication and automatic failover capabilities. 
 
 ### Why ?
 
 It's mostly about performance and consistency. Resql tries to be as fast as possible without giving up on consistency :
 
 - **Performance** : A quick benchmark in wiki : [Benchmark](https://github.com/tezc/resql/wiki/Benchmark)
-- **Consistency** : Resql implements RAFT consensus algorithm and provides exactly-once execution of operations. If you're not familiar with distributed systems, basically Resql executes client operations one by one. If configured with multiple nodes, it replicates your operations to each node. Once you get an answer from the server for an operation, you can be sure your operation is persisted. If the client retries an operation on a server crash/network issue etc, it's guaranteed that the operation will be executed exactly once. 
+- **Consistency** : Resql implements RAFT consensus algorithm and provides exactly-once execution of operations. If you're not familiar with distributed systems, basically, Resql executes client operations one by one. If configured with multiple nodes, it replicates your operations to each node. Once you get an answer from the server for an operation, you can be sure your operation is persisted. If the client retries an operation on a server crash/network issue etc, it's guaranteed that the operation will be executed exactly once. 
 
 ### Features
 * Can be used as a single node persistent database or in a cluster with replication and failover.
@@ -20,7 +20,7 @@ It's mostly about performance and consistency. Resql tries to be as fast as poss
 * Each operation is atomic. Operations can be batched together and sent to the server in one round-trip and executed atomically.
 * Read and write operations can be combined together. e.g. SELECT and INSERT in a single batch.
 
-### Cons
+### Limitations
 * Explicit transactions are not supported. e.g. No BEGIN, COMMIT or ROLLBACK. Instead of explicit transactions, you can batch your operations and send them in one go. A batch is executed atomically.
 * Not suitable for long-running analytical queries. e.g. Queries that last tens of seconds.
 
