@@ -55,15 +55,6 @@ Start command-line interface (CLI) to connect to server
 ./resql-cli
 ```
 
-### Internals
-* Resql implements RAFT. SQLite statements are replicated among cluster nodes to keep an identical copy of the data on each node. This enables Resql to provide automatic failover capability.
-* Resql reads operations from the network and execute them one by one. This provides order and atomic execution of operations.
-* Ensuring that retried operations executed exactly once even in the following scenario:
-  - Client sends a write operation e.g. `UPDATE my_table SET counter=counter+1 WHERE key='my_key';`
-  - Disconnects from the server before receiving the acknowledge due to a network issue.
-  - Client retries the same operation after reconnecting to the server.
-  - Resql server guarantees that retried operation is executed once and `counter` is incremented by one.
-
 
 
 
