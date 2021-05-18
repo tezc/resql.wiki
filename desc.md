@@ -9,11 +9,8 @@ Resql is a SQL database server that uses SQLite as its SQL engine and it provide
 
 It's mostly about performance and consistency. Resql tries to be as fast as possible without giving up on consistency :
 
-- #### Performance
-  A quick benchmark in wiki : [Benchmark](https://github.com/tezc/resql/wiki/Benchmark)
-
-- #### Consistency
-  Resql provides the maximum consistency level a database system can provide:
+- **Performance** : A quick benchmark in wiki : [Benchmark](https://github.com/tezc/resql/wiki/Benchmark)
+- **Consistency** : Resql provides the maximum consistency level a database system can provide:
 
   - Implements RAFT consensus algorithm
   - Provides exactly-once execution
@@ -29,7 +26,7 @@ It's mostly about performance and consistency. Resql tries to be as fast as poss
 * A batch operation is executed in a single implicit transaction; either all succeed or fail
 
 ### Cons
-* Explicit transactions are not supported. e.g. No BEGIN, COMMIT or ROLLBACK. Instead of explicit transactions, you can batch your operations and send them in one go. 
+* Explicit transactions are not supported. e.g. No BEGIN, COMMIT or ROLLBACK. Instead of explicit transactions, you can batch your operations and send them in one go. A batch is executed atomically.
 * Not suitable for long-running analytical queries. e.g. Queries that last tens of seconds.
 
 ### Internals
