@@ -48,9 +48,9 @@ resql> SELECT * FROM bench_resql
 
 Running a single node on a laptop:  
   
-CPU  : Intel 9750h CPU, 6 Cores (12 HW Threads) 
+CPU  : Intel 9750h  
 RAM  : 32 Gb  
-OS   : Linux
+OS   : Linux  
 Disk : fsync latency ~100 microseconds.
 
 ## Notes
