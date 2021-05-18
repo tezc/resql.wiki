@@ -5,7 +5,7 @@ Maven
 <dependency>
     <groupId>com.github.tezc</groupId>
     <artifactId>resql</artifactId>
-    <version>0.1.1</version>
+    <version>0.1.3</version>
 </dependency>
 ```
 
