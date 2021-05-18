@@ -43,7 +43,7 @@ git clone https://github.com/tezc/resql.git
 cd resql
 ./build.sh
 ```
-Build takes ~ 1 minute. It will just compile `server`, `cli` and `benchmark` executable along with an example config file under bin/ directory of the current directory.
+Build takes ~ 1 minute. It will create server, cli and benchmark executable under bin/ directory of the current directory.
 
 After the build is completed : 
 ```
